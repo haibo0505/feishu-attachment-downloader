@@ -65,6 +65,16 @@
 - 提交 Issue 时请勿粘贴私有飞书链接、Cookie、访问令牌或包含敏感信息的截图。
 - 本工具不会修改飞书文件、分享权限或账号设置。
 
+## Codex Skill
+
+仓库同时提供可自动发现的 Codex Skill：
+
+```text
+skills/feishu-attachment-downloader
+```
+
+安装后，可以使用 `$feishu-attachment-downloader` 让 Codex 调用命令行下载器，或为新手启动图形界面。Skill 与主程序遵守相同的权限边界：只下载链接已经允许访问的原文件或飞书提供的 PDF 预览，不读取浏览器 Cookie，也不绕过访问控制。
+
 ## 开发
 
 脚本只依赖 Python 标准库。语法检查：
@@ -76,4 +86,3 @@ python -m py_compile feishu_attachment_downloader.pyw
 ## 许可证
 
 [MIT License](LICENSE)
-

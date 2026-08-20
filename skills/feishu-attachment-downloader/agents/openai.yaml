@@ -1,0 +1,6 @@
+interface:
+  display_name: "飞书附件下载器"
+  short_description: "下载有权访问的飞书 PDF、Excel、Word 和 PPT 附件"
+  default_prompt: "使用 $feishu-attachment-downloader 下载这个飞书链接中的附件。"
+policy:
+  allow_implicit_invocation: true

@@ -333,6 +333,13 @@ def download_from_url(
     output_dir: Path,
     status_callback: Callable[[str, int], None] | None = None,
 ) -> list[DownloadResult]:
+    parts = urllib.parse.urlsplit(share_url)
+    hostname = (parts.hostname or "").lower()
+    if parts.scheme not in {"http", "https"} or not (
+        hostname == "feishu.cn" or hostname.endswith(".feishu.cn")
+    ):
+        raise RuntimeError("请输入以 feishu.cn 为域名的完整飞书链接。")
+
     def report(text: str, percent: int) -> None:
         if status_callback:
             status_callback(text, percent)
@@ -352,7 +359,6 @@ def download_from_url(
     csrf_token = csrf_from_jar(cookie_jar)
     if not csrf_token:
         raise RuntimeError("飞书没有返回临时访问凭据。请确认链接允许他人预览。")
-    parts = urllib.parse.urlsplit(share_url)
     origin = f"{parts.scheme}://{parts.netloc}"
     raw_candidates, root_mount_token = discover_candidates(page_html, share_url)
     if not raw_candidates:
